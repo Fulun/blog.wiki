@@ -1,1 +1,1 @@
-Welcome to the blog wiki!
+Just to record something important
