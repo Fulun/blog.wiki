@@ -1,0 +1,47 @@
+## Read File
+* You can read files using these classes
+    * **FileReader** for text files in your system's default encoding (for example, files containing Western European characters on a Western European computer)。
+    * **FileInputStream** for binary files and text files that contain 'weird' characters。
+* **FileReader** (for text files) should usually be wrapped in a `BufferedFileReader`. This saves up data so you can deal with it a line at a time or whatever instead of character by character (which usually isn't much use)
+## Write File
+If you want to write files, basically all the same stuff applies, except you'll deal with classes named `FileWriter` with `BufferedFileWriter` for text files, or `FileOutputStream` for binary files.
+
+***
+
+## reading Ordinary Text Files In Java
+```Java
+public class readFile {
+	public static void main(String[] args) {
+		File file = new File("C:\\Users\\user\\Desktop\\justtest.docx");
+		BufferedReader bufReader = null;
+		try {
+			FileReader fileReader = new FileReader(file);
+			bufReader = new BufferedReader(fileReader);
+			String line;
+			while ((line = bufReader.readLine()) != null) {
+				System.out.println(line);
+			}
+		} catch (FileNotFoundException e) {
+			System.out.println(e.getMessage());
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
+		} finally {
+			if (bufReader != null) {
+				try {
+					bufReader.close();
+				} catch (IOException ex) {
+					System.out.println(ex.getMessage());
+				}
+			}
+		}
+	}
+}
+```
+* Tips:
+    * FileReader只能读取普通的text文件，不能读取类似于word文档。
+    * 若读取文件的内容中包含中文字符则打印输出为<span style="color:blue">乱码</span>。
+* 解决乱码
+
+
+
+
