@@ -41,7 +41,7 @@ public class readFile {
     * FileReader只能读取普通的text文件，不能读取类似于word文档。
     * 若读取文件的内容中包含中文字符则打印输出为<span style="color:blue">乱码</span>。
 * 乱码的问题
-    文件内容为中文时，打印输出结果若为乱码，此时需要将`FileReader`替换为可以指定编码格式的`InputStreamReader`
+    文件内容为中文时，打印输出结果若为乱码，此时需要将`FileReader`替换为可以指定编码格式的`InputStreamReader`。如下所示：
 ```Java
 public class ReadFileByInputStream {
 	public static void main(String[] args) {
