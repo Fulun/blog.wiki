@@ -42,7 +42,36 @@ public class readFile {
     * 若读取文件的内容中包含中文字符则打印输出为<span style="color:blue">乱码</span>。
 * 乱码的问题
     文件内容为中文时，打印输出结果若为乱码，此时需要将`FileReader`替换为可以指定编码格式的`InputStreamReader`
-
+```Java
+public class ReadFileByInputStream {
+	public static void main(String[] args) {
+		File file = new File("C:\\Users\\user\\Desktop\\新建文本文档.txt");
+		BufferedReader bufReader = null;
+		try {
+			InputStream inStream = new FileInputStream(file);
+			InputStreamReader inputStreamReader = new InputStreamReader(
+					inStream, "utf-8");
+			bufReader = new BufferedReader(inputStreamReader);
+			String line = null;
+			while ((line = bufReader.readLine()) != null) {
+				System.out.println(line);
+			}
+		} catch (FileNotFoundException e) {
+			System.out.println(e.getMessage());
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
+		} finally {
+			if (bufReader != null) {
+				try {
+					bufReader.close();
+				} catch (IOException ex) {
+					System.out.println(ex.getMessage());
+				}
+			}
+		}
+	}
+}
+```
 
 
 
