@@ -72,7 +72,40 @@ public class ReadFileByInputStream {
 	}
 }
 ```
+* FileInputStream结合字符数组
+```Java
+public static void main(String[] args) {
+		File file = new File("C:\\Users\\user\\Desktop\\需要准备的材料.txt");
+		FileInputStream fin = null;
+		try {
+			// create FileInputStream object
+			fin = new FileInputStream(file);
 
+			byte fileContent[] = new byte[(int) file.length()];
+
+			// Reads up to certain bytes of data from this input stream into an
+			// array of bytes.
+			fin.read(fileContent);
+			// create string from byte array
+			String s = new String(fileContent, "utf8");
+			System.out.println("File content: \n" + s);
+		} catch (FileNotFoundException e) {
+			System.out.println("File not found " + e);
+		} catch (IOException ioe) {
+			System.out.println("Exception while reading file " + ioe);
+		} finally {
+			// close the streams using close method
+			try {
+				if (fin != null) {
+					fin.close();
+				}
+			} catch (IOException ioe) {
+				System.out.println("Error while closing stream: " + ioe);
+			}
+		}
+	}
+```
+    * 注意String对象可以加上编码格式，从而避免中文乱码。
 
 
 
