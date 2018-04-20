@@ -74,7 +74,9 @@ public class ReadFileByInputStream {
 ```
 * FileInputStream结合字符数组
 ```Java
-public static void main(String[] args) {
+//https://examples.javacodegeeks.com/core-java/io/fileinputstream/read-file-in-byte-array-with-fileinputstream/
+public class ReadFileWithByteBuff {
+	public static void main(String[] args) {
 		File file = new File("C:\\Users\\user\\Desktop\\需要准备的材料.txt");
 		FileInputStream fin = null;
 		try {
@@ -104,8 +106,12 @@ public static void main(String[] args) {
 			}
 		}
 	}
+}
 ```
-    * 注意String对象可以加上编码格式，从而避免中文乱码。
+* 注意String对象可以加上编码格式，从而避免中文乱码。
+
+***
+* 一个一个字符从文件读取
 
 
 
