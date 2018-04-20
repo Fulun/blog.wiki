@@ -141,7 +141,7 @@ public class ReadFileOneByteByOneByte {
 	}
 }
 ```
-- 缺点：中文字符直接打印将出现乱码，因为中文字由多个字符构成。我们可以先保存为byte数组，然后在通过new String转换。
+- 缺点：中文字符直接打印将出现乱码，因为中文字由多个字符构成。我们可以先保存为byte数组，然后再通过new String转换。如下所示：
 ```Java
 public class ReadFileOneByteByOneByte {
 	public static void main(String[] args) {
@@ -177,6 +177,26 @@ public class ReadFileOneByteByOneByte {
 		}
 	}
 }
+```
+- JDK新特性：try resource close减少代码量，不用关闭流了。
+```Java
+public static void main(String[] args) {
+		File file = new File("C:\\Users\\user\\Desktop\\新建文本文档.txt");
+		try (FileInputStream fis = new FileInputStream(file)) {
+
+			System.out.println("Total file size to read (in bytes) : "
+					+ fis.available());
+
+			int content;
+			while ((content = fis.read()) != -1) {
+				// convert to char and display it
+				System.out.print((char) content);
+			}
+
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
+		}
+	}
 ```
 
 
