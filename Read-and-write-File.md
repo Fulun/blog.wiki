@@ -112,6 +112,71 @@ public class ReadFileWithByteBuff {
 
 ***
 * 一个一个字符从文件读取
+```Java
+public class ReadFileOneByteByOneByte {
+	public static void main(String[] args) {
 
+		File file = new File("C:\\Users\\user\\Desktop\\新建文本文档.txt");
+		FileInputStream fis = null;
+		try {
+			fis = new FileInputStream(file);
+
+			System.out.println("Total file size to read (in bytes) : "
+					+ fis.available());
+			int content;
+			while ((content = fis.read()) != -1) {
+				// convert to char and display it
+				System.out.print((char) content);
+			}
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
+		} finally {
+			try {
+				if (fis != null)
+					fis.close();
+			} catch (IOException ex) {
+				System.out.println(ex.getMessage());
+			}
+		}
+	}
+}
+```
+- 缺点：中文字符直接打印将出现乱码，因为中文字由多个字符构成。我们可以先保存为byte数组，然后在通过new String转换。
+```Java
+public class ReadFileOneByteByOneByte {
+	public static void main(String[] args) {
+
+		File file = new File("C:\\Users\\user\\Desktop\\新建文本文档.txt");
+		FileInputStream fis = null;
+		try {
+			fis = new FileInputStream(file);
+
+			System.out.println("Total file size to read (in bytes) : "
+					+ fis.available());
+			int content;
+			List<Byte> arrayList = new ArrayList<Byte>();
+			while ((content = fis.read()) != -1) {
+				arrayList.add((byte) content);
+			}
+			// Byte to byte
+			byte[] contents = new byte[arrayList.size()];
+			int i = 0;
+			for (Byte b : arrayList) {
+				contents[i++] = b.byteValue();
+			}
+			System.out.println(new String(contents, "utf8"));
+		} catch (IOException e) {
+			System.out.println(e.getMessage());
+		} finally {
+			try {
+				if (fis != null)
+					fis.close();
+			} catch (IOException ex) {
+				System.out.println(ex.getMessage());
+			}
+		}
+	}
+}
+```
 
 
