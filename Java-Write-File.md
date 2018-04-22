@@ -50,3 +50,54 @@ try (BufferedWriter bufferedWriter = new BufferedWriter(
 ***
 
 ### Write wih PrintWriter
+```Java
+public static void main(String[] args) {
+	File file = new File("E:/java/writeFile_playGround/1.txt");
+	try (
+		FileWriter fileWriter = new FileWriter(file);
+		PrintWriter printWriter = new PrintWriter(fileWriter)) {
+		printWriter.print("hellowlrd");
+		printWriter.println();
+		printWriter.printf("%s %d", "china", 1000);
+	} catch (IOException exception) {
+		System.out.println(exception.getMessage());
+	}
+}
+```
+- PrintWriter 这个方法最吊的地方是可以使用格式化字符串输出`printWriter.printf`。
+- FileWriter支持apend属性`new FileWriter(file, true)`。
+- FileWriter不支持中文字符输入，可以使用如下替代方案。
+```Java
+OutputStream outputStream = new FileOutputStream(file);
+OutputStreamWriter outputStreamWriter = new OutputStreamWriter(outputStream, "utf8");
+PrintWriter printWriter = new PrintWriter(outputStreamWriter)
+```
+
+***
+### Java 7新特性
+```Java
+public class WriteFileWithJava7 {
+	public static void main(String[] args) {
+		Charset utf8 = StandardCharsets.UTF_8;
+		List<String> lines = Arrays.asList("1st line", "2nd line中国人");
+		byte[] data = {1, 2, 3, 4, 5};
+
+		try {
+			System.out.println(Arrays.toString(data));
+		    Files.write(Paths.get("E:/java/writeFile_playGround/file1.bin"), data);
+		    Files.write(Paths.get("E:/java/writeFile_playGround/file2.bin"), data,
+		            StandardOpenOption.CREATE, StandardOpenOption.APPEND); //若不存在则新建，若存在则追加
+		    Files.write(Paths.get("E:/java/writeFile_playGround/file3.txt"), "中国".getBytes()); //打印是乱码。
+		    Files.write(Paths.get("E:/java/writeFile_playGround/file4.txt"), "中国".getBytes(utf8)); //中文显示OK
+		    Files.write(Paths.get("E:/java/writeFile_playGround/file5.txt"), lines, utf8); //List中一个打印一行。
+		    Files.write(Paths.get("E:/java/writeFile_playGround/file6.txt"), lines, utf8,
+		            StandardOpenOption.CREATE, StandardOpenOption.APPEND); //追加
+		} catch (IOException e) {
+		    e.printStackTrace();
+		}
+	}
+}
+```
+
+
+
