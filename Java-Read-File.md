@@ -205,7 +205,7 @@ public static void main(String[] args) {
 ```Java
 public static void main(String[] args) {
 	File file = new File("C:\\Users\\user\\Desktop\\需要准备的材料.txt");
-	try(Scanner scanner = new Scanner(file, "utf8"))
+	try(Scanner scanner = new Scanner(file, StandardCharsets.UTF_8.name()))
 	{
 		while (scanner.hasNextLine())
 		{
@@ -219,6 +219,46 @@ public static void main(String[] args) {
 }
 ```
 - 推荐理由 ： 构造函数中可以直接指定编码格式。
-    - `Scanner(File source, String charsetName)`
-    - `Scanner(InputStream source, String charsetName)`
+    - `Scanner(File source, String charsetName)` 或者 `Scanner(InputStream source, String charsetName)` [link](https://docs.oracle.com/javase/7/docs/api/java/util/Scanner.html)
+    - 字符集常量StandardCharsets.UTF_8.name() [reference](https://docs.oracle.com/javase/7/docs/api/java/nio/charset/Charset.html)
 
+***
+
+- 所有文件内容读入一个List中
+```Java
+public static void main(String[] args) {
+	try {
+		List<String> contents = Files.readAllLines(
+				Paths.get("C:\\Users\\user\\Desktop\\需要准备的材料.txt"),
+				StandardCharsets.UTF_8);
+		contents.forEach(temp -> {
+			System.out.println(temp);
+		});
+	} catch (IOException e) {
+		System.out.println(e); //打印e.Message()只打印后半段，看不到什么具体是什么异常。
+	}
+}
+```
+    - 使用了工具类`java.nio.file.Paths`和`java.nio.file.Files`
+***
+- 使用RandomAccessFile类
+```Java
+//https://www.journaldev.com/709/java-read-file-line-by-line#java-read-file-line-by-line-using-bufferedreader
+public static void main(String[] args) {
+	File file = new File("C:\\Users\\user\\Desktop\\需要准备的材.txt");
+	try (RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r")) {
+		String str = null;
+		while ((str = randomAccessFile.readLine()) != null) {
+			str = new String(str.getBytes("ISO-8859-1"), "utf8");
+			System.out.println(str);
+		}
+	} catch (IOException e) {
+		System.out.println(e);
+	}
+}
+```
+* 这个类不能制定编码格式，我们可以这样转换`str = new String(str.getBytes("ISO-8859-1"), "utf8")`
+    - [link](https://stackoverflow.com/questions/9964892/how-to-read-utf8-encoded-file-using-randomaccessfile?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa) Could you explain why String UTF8 = new String(Line.getBytes("UTF-8"), "UTF-8"); isn't working?
+    - getBytes("UTF-8") will transform the internal byte array. ISO-8859-1 is "raw" encoding.
+
+   
