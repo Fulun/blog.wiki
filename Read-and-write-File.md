@@ -199,4 +199,26 @@ public static void main(String[] args) {
 }
 ```
 
+***
+
+* (**推荐**)使用Scanner
+```Java
+public static void main(String[] args) {
+	File file = new File("C:\\Users\\user\\Desktop\\需要准备的材料.txt");
+	try(Scanner scanner = new Scanner(file, "utf8"))
+	{
+		while (scanner.hasNextLine())
+		{
+			System.out.println(scanner.nextLine());
+		}
+	}
+	catch (FileNotFoundException e)
+	{
+		System.out.println(e.getMessage());
+	}
+}
+```
+- 推荐理由 ： 构造函数中可以直接指定编码格式。
+    - `Scanner(File source, String charsetName)`
+    - `Scanner(InputStream source, String charsetName)`
 
