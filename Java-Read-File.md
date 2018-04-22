@@ -72,7 +72,7 @@ public class ReadFileByInputStream {
 	}
 }
 ```
-* FileInputStream结合字符数组
+* FileInputStream结合字符数组(读取二进制文件)
 ```Java
 //https://examples.javacodegeeks.com/core-java/io/fileinputstream/read-file-in-byte-array-with-fileinputstream/
 public class ReadFileWithByteBuff {
@@ -111,7 +111,7 @@ public class ReadFileWithByteBuff {
 * 注意String对象可以加上编码格式，从而避免中文乱码。
 
 ***
-* 一个一个字符从文件读取
+* 一个一个字符从文件读取（读取二进制文件）
 ```Java
 //https://www.mkyong.com/java/how-to-read-file-in-java-fileinputstream/
 public class ReadFileOneByteByOneByte {
