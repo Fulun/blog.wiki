@@ -76,6 +76,7 @@ PrintWriter printWriter = new PrintWriter(outputStreamWriter)
 ***
 ### Java 7新特性
 ```Java
+//https://stackoverflow.com/questions/2885173/how-do-i-create-a-file-and-write-to-it-in-java
 public class WriteFileWithJava7 {
 	public static void main(String[] args) {
 		Charset utf8 = StandardCharsets.UTF_8;
@@ -99,5 +100,23 @@ public class WriteFileWithJava7 {
 }
 ```
 
+***
 
+### 写二进制文件
+```Java
+public static void main(String[] args) {
+	byte[] content = { 1, 2, 3, 4, 5 };
+	File file = new File("E:/java/writeFile_playGround/10.txt");
+	try (OutputStream outputStream = new FileOutputStream(file)) {
+		outputStream.write(content);
+	} catch (FileNotFoundException e) {
+		System.out.println(e);
+	} catch (IOException e) {
+		System.out.println(e);
+	}
+}
+```
 
+***
+
+### Write with RandomAccessFile
