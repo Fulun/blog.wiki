@@ -120,3 +120,81 @@ public static void main(String[] args) {
 ***
 
 ### Write with RandomAccessFile
+```Java
+public class WriteFilewithRandomAccessFile {
+	private final static String path = "C:\\Users\\user\\Desktop\\尝试一下.txt";
+	
+	public static void main(String[] args) throws IOException {
+		 System.out.print("Origin:");
+		 readCharsFromFile(path, 0, 100);
+		 int offset = 2;
+		 System.out.printf("Read with off(%s):", offset);
+		 readCharsFromFile(path, offset, 100);
+		 int writeOffset =1; 
+		 String str = "1235411";
+		 writeDataToFile(path, writeOffset, str); //从第几个开始写，会覆盖。
+		 System.out.printf("Modify with offset(%s) and String(%s):", writeOffset, str);
+		 readCharsFromFile(path, 0, 100);
+		 String appendStr = "append呵呵";
+		 appendDataToFile(path, appendStr);
+		 System.out.printf("with append str(%s):", appendStr);
+		 readCharsFromFile(path, 0, 100);
+		 restoreFileContent();
+	}
+	
+	private static void restoreFileContent()
+	{
+		File file = new File(path);
+
+		try (FileOutputStream fileOutputStream = new FileOutputStream(file);
+				OutputStreamWriter outputStreamWriter = new OutputStreamWriter(
+						fileOutputStream, "utf8");
+				BufferedWriter bufferedWriter = new BufferedWriter(
+						outputStreamWriter);) {
+			bufferedWriter.write("abcdefghigklmn你好吗");
+		} catch (FileNotFoundException ex) {
+			System.out.println(ex);
+		} catch (IOException e) {
+			System.out.println(e);
+		}
+	}
+	
+
+	private static void readCharsFromFile(String path, int offset, int size) {
+		File file = new File(path);
+		try (RandomAccessFile randomAccessFile = new RandomAccessFile(file, "r")) {
+			randomAccessFile.seek(offset); //设定从几个开始，第一个是0
+			byte[] bytes = new byte[size]; //指定buff的大小。
+			randomAccessFile.read(bytes);
+			System.out.println(new String(bytes, "utf8"));
+		} catch (IOException ex) {
+			System.out.println(ex);
+		}
+	}
+
+	private static void writeDataToFile(String path, int offset,
+			String inputString) {
+		File file = new File(path);
+		try (RandomAccessFile randomAccessFile = new RandomAccessFile(file,
+				"rw")) {
+			randomAccessFile.seek(offset);
+			randomAccessFile.write(inputString.getBytes());
+		} catch (IOException ex) {
+			System.out.println(ex);
+		}
+	}
+
+	private static void appendDataToFile(String path, String inputString) {
+		File file = new File(path);
+		try (RandomAccessFile randomAccessFile = new RandomAccessFile(file,
+				"rw")) {
+			randomAccessFile.seek(file.length());
+			randomAccessFile.write(inputString.getBytes("utf8"));
+		} catch (IOException ex) {
+			System.out.println(ex);
+		}
+	}
+}
+```
+- 若seek在文件内，则写文件会覆盖以前的内容。比如原文件内容"abcedf", seek(0)写文件"hell",则结果为"helldf"。
+- seek从0开始，即表示从最开始，第一个字符坐标为0。
