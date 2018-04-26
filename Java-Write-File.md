@@ -133,7 +133,7 @@ public class WriteFilewithRandomAccessFile {
 		 int writeOffset =1; 
 		 String str = "1235411";
 		 writeDataToFile(path, writeOffset, str); //从第几个开始写，会覆盖。
-		 System.out.printf("Modify with offset(%s) and String(%s):", writeOffset, str);
+		 System.out.printf("Modify with offset(%s) and insert Str(%s):", writeOffset, str);
 		 readCharsFromFile(path, 0, 100);
 		 String appendStr = "append呵呵";
 		 appendDataToFile(path, appendStr);
@@ -178,7 +178,7 @@ public class WriteFilewithRandomAccessFile {
 		try (RandomAccessFile randomAccessFile = new RandomAccessFile(file,
 				"rw")) {
 			randomAccessFile.seek(offset);
-			randomAccessFile.write(inputString.getBytes());
+			randomAccessFile.write(inputString.getBytes("utf8"));
 		} catch (IOException ex) {
 			System.out.println(ex);
 		}
@@ -195,6 +195,7 @@ public class WriteFilewithRandomAccessFile {
 		}
 	}
 }
+//https://www.journaldev.com/921/java-randomaccessfile-example
 ```
 - 若seek在文件内，则写文件会覆盖以前的内容。比如原文件内容"abcedf", seek(0)写文件"hell",则结果为"helldf"。
 - seek从0开始，即表示从最开始，第一个字符坐标为0。
