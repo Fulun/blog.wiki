@@ -1,3 +1,4 @@
+### 常用的Java方法
 - Java数组初始化和打印
 ```Java
 char[] arrInt = new char[15];
