@@ -1,12 +1,12 @@
 ### 常用的Java方法
-- Java数组初始化和打印
+- **Java数组初始化和打印**
 ```Java
 char[] arrInt = new char[15];
 Arrays.fill(arrInt, 't');
 System.out.println(Arrays.toString(arrInt));
 ```
 ***
-- Default / Initial Value\
+- **Default / Initial Value**\
 In Java Language Specification the **Default / Initial** Value for any Object can be given as Follows [reference link](https://stackoverflow.com/questions/2154251/any-shortcut-to-initialize-all-array-elements-to-zero?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa).\
 \
 For type **byte**, the **default value** is **zero**, that is, the value of (byte) is **0**.\
@@ -26,3 +26,17 @@ For type **char**, the **default value** is the **null **character, that is, **'
 For type **boolean**, the **default value** is **false**.\
 \
 For **all reference types**, the default value is **null**.
+***
+- 判断一个字符串是否包含重复字符
+```Java
+static boolean isUniqueChar(String input) {
+	boolean char_set[] = new boolean[256];
+	for (int i = 0; i < input.length(); i++) {
+		int val = input.charAt(i);
+		if (char_set[val])
+			return false;
+		char_set[val] = true;
+	}
+	return true;
+}
+```
