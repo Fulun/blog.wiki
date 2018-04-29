@@ -41,18 +41,19 @@ static boolean isUniqueChar(String input) {
 }
 ```
 ***
-- 遍历一个字符串的所有字符\
-method one：
-```Java
-for (char ch: "xyz".toCharArray()) {
-}
-```
-method two：
-```Java
-String s = "xyz";
-for(int i = 0; i < s.length(); i++)
-{
-   char c = s.charAt(i);
-}
-```
+- 遍历一个字符串的所有字符
+    - 方法1
+    ```Java
+    String s = "xyz";
+    for(int i = 0; i < s.length(); i++)
+    {
+       char c = s.charAt(i);
+    }
+    ```
+    - 方法2
+    ```Java
+    for (char ch: "xyz".toCharArray()) {
+    }
+    ```
+
 
