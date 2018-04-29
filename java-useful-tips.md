@@ -55,5 +55,21 @@ static boolean isUniqueChar(String input) {
     for (char ch: "xyz".toCharArray()) {
     }
     ```
+- Java和C语言字符串的不同
+String对象中是可以包含'\0'字符的。不像C语言若char[]中包含'\0'则打印不出来。
+```C
+char c1[] = {'1', '2', '\0', '3'};
+printf("%s", c1); 
+/* 结果
+ * 12
+ */
+```
+```Java
+char [] tempCha = {'1', '2', '\0', '3'};
+System.out.println(tempCha);
+/* 结果
+ * 12 3
+ */
+```
 
 
