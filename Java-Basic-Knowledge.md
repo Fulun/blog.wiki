@@ -30,6 +30,7 @@
 	*///:~
     ```
     - static方法不能override。声明为public 和protected的方法可以复写。
+***
 - **final关键字 [reference](https://stackoverflow.com/questions/15655012/how-does-the-final-keyword-in-java-work-i-can-still-modify-an-object?utm_medium=organic&utm_source=google_rich_qa&utm_campaign=google_rich_qa)**
     - A final **class** cannot be subclassed.
     - A final **method** cannot be overridden by subclasses.
