@@ -87,9 +87,13 @@ than the **Runnable** interface.
     ````
     1. The **submit**( ) method produces a **Future** object, parameterized for the particular type of
 result returned by the Callable. **You can query the Future with isDone( ) to see if it has**
-**completed**. \
+**completed**. 
     2. When the task is completed and has a result, you can call get( ) to fetch the
 result. You can simply call get( ) without checking isDone( ), **in which case get( ) will block**
-**until the result is ready**. \
+**until the result is ready**. 
     3. You can also call get( ) **with a timeout, or isDone( ) to see** if the task has completed, before trying to call get( ) to fetch the result.
+- 方法4 继承自Thread
+...
+- Demon thread\
+A "daemon" thread is intended to provide a general service in the background as long as the program is running, but is not part of the essence of the program. Thus, when all of the non-daemon threads complete, the program is terminated, killing all daemon threads in the process.
 
