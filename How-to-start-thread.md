@@ -93,7 +93,35 @@ result. You can simply call get( ) without checking isDone( ), **in which case g
 **until the result is ready**. 
     3. You can also call get( ) **with a timeout, or isDone( ) to see** if the task has completed, before trying to call get( ) to fetch the result.
 - 方法4 继承自Thread
-...
+```Java
+public class ExtendsThread extends Thread {
+	private static int threadCount = 0;
+	private int countDown = 5;
+
+	public ExtendsThread() {
+		super(Integer.toString(threadCount++)); // 注意如何将Integer转换为string
+		start();  //自启动
+	}
+
+	@Override
+	public void run() {
+		while (countDown > 0) {
+			System.out.print(this);
+			countDown--;
+		}
+	}
+
+	@Override
+	public String toString() {
+		return "#" + getName() + "(" + countDown + "), "; // Thread有getName方法。
+	}
+
+	public static void main(String[] args) {
+		for (int i = 0; i < 1; i++)
+			new ExtendsThread();
+	}
+}
+```
 - Demon thread\
 A "daemon" thread is intended to provide a general service in the background as long as the program is running, but is not part of the essence of the program. Thus, when all of the non-daemon threads complete, the program is terminated, killing all daemon threads in the process.
 
