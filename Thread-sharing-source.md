@@ -106,6 +106,8 @@ others are free to ignore the object lock and can be called with impunity. This 
 point: Every method that accesses a critical shared resource must be synchronized or it
 won’t work right.\
 有超过一个方法在处理临界数据，那么你必须同步所有相关的方法。
-
-
+<br><br>
+通过给next方法加synchronized来解决冲突
+`public synchronized int next()`
+- **显示的使用Lock锁**
 
