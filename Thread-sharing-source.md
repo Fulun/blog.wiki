@@ -110,4 +110,31 @@ won’t work right.\
 通过给next方法加synchronized来解决冲突
 `public synchronized int next()`
 - **显示的使用Lock锁**
+```Java
+public class MutexEvenGenerator extends IntGenerator {
+	private int value = 0;
+	private Lock lock = new ReentrantLock();
+	@Override
+	public int next() {
+		lock.lock();
+		try {
+			value++;
+			Thread.yield();
+			value++;
+			return value;
+		} finally {
+			lock.unlock();
+		}
+	}
 
+	public static void main(String[] args) {
+		ShareSourceExample.test(new MutexEvenGenerator());
+	}
+}
+```
+ Right after the call to lock( ), you must place
+a try-finally statement with unlock( ) in the finally clause—this is the only way to
+guarantee that the lock is always released. Note that the return statement must occur inside
+the try clause to ensure that the unlock( ) doesn’t happen too early and expose the data to a
+second task.
+- 显示锁的使用场景
