@@ -56,11 +56,40 @@ public class ShareSourceExample {
 ```
 by making tasks depend on a nontask object, we eliminate the potential race condition.
 - 解决共享冲突
-    1. To solve the problem of thread collision, virtually all concurrency schemes _****serialize access to****_
+ 1. To solve the problem of thread collision, virtually all concurrency schemes _****serialize access to****_
 _****shared resources****_. This means that only one task at a time is allowed to access the shared
 resource. This is ordinarily accomplished by putting a clause around a piece of code that only
 allows one task at a time to pass through that piece of code. Because this clause produces
 _mutual exclusion_, a common name for such a mechanism is _mutex_.
+2. If a task is in a call to one of the synchronized methods, all other tasks are blocked from entering any of the synchronized methods of that object until the first task returns from its call. 假设一个对象中有多个synchronized方法，一个线程访问某个方法，其他线程则不能访问这个对象任意一个synchronized方法。注意synchronized方法不能访问，非synchronized方法是可以的。
+```Java
+synchronized void f() { /* ... */ }
+synchronized void g() { /* ... */ }
+```
+All objects automatically contain a single lock (also referred to as a monitor). When you call
+any synchronized method, that object is locked and no other synchronized method of
+that object can be called until the first one finishes and releases the lock. For the preceding
+methods, if f( ) is called for an object by one task, a different task cannot call f( ) or g( ) for
+the same object until f( ) is completed and releases the lock. Thus, there is a single lock that
+is shared by all the synchronized methods of a particular object, and this lock can be used
+to prevent object memory from being written by more than one task at a time.
+<br><br>
+**Note that** it’s especially important to make fields **private** when working with concurrency;
+otherwise the synchronized keyword cannot prevent another task from accessing a field
+directly, and thus producing collisions. //make fields private 非常重要，否则synchronized将不能阻止其他任务直接访问这个field
+<br><br>
+**One task may acquire an object’s lock multiple times**. This happens if one method calls a
+second method on the same object, which in turn calls another method on the same object,
+etc. The JVM keeps track of the number of times the object has been locked. If the object is
+unlocked, it has a count of zero. As a task acquires the lock for the first time, the count goes
+to one. Each time the same task acquires another lock on the same object, the count is
+incremented. Naturally, multiple lock acquisition is only allowed for the task that acquired
+the lock in the first place. Each time the task leaves a synchronized method, the count is
+decremented, until the count goes to zero, releasing the lock entirely for use by other tasks.//任务可以获取一个对象的锁多次，比如说先调用一个synchronized方法，然后这个方法中又调用另外一个synchronized方法。jvm会跟踪这个次数，首先获取锁后+1，然后再调用synchronized又+1，离开synchronized方法次数-1，直至为0后释放对象锁。
+<br><br>
+There’s also a single lock per class (as part of the Class object for the class), so that
+synchronized static methods can lock each other out from simultaneous access of static
+data on a class-wide basis.
 
 
 
