@@ -92,7 +92,20 @@ synchronized static methods can lock each other out from simultaneous access of 
 data on a class-wide basis.//针对每个类也有一个锁（作为类的Class对象的一部分），所以synchronized static方法可以在类的范围内防止对static数据的访问。
 <br><br>
 颠覆了我的认识：对象锁只能锁对象，属于这个对象的多个synchronized方法，一旦其中一个被某个线程占用其他synchronized方法就不能访问了，但是这个类中的synchronized static 方法其他任务还是可以访问的，因为synchronized static 锁的是静态属性，跟你这个类不相干。
-
+<br><br>
+**Apply Brian’s Rule of Synchronization**\
+_If you are writing a variable that might next be read by another thread, or reading a_
+_variable that might have last been written by another thread, you must use_
+_synchronization, and further, both the reader and the writer must synchronize using the_
+_same monitor lock_\
+如果你正在写一个变量，它可能接下来将被另一个线程读取，或者正在读取一个上一次已经被另一个线程写过的变量，那么你必须使用同步，并且，读写线程都必须用相同的监视器锁同步。
+<br><br>
+**If you have more than one method in your class that deals with the critical data, you must**
+**synchronize all relevant methods.** If you synchronize only one of the methods, then the
+others are free to ignore the object lock and can be called with impunity. This is an important
+point: Every method that accesses a critical shared resource must be synchronized or it
+won’t work right.\
+有超过一个方法在处理临界数据，那么你必须同步所有相关的方法。
 
 
 
