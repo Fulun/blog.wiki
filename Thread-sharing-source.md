@@ -1,8 +1,8 @@
-- 原子性atomic\
+- **原子性atomic**\
 it is atomic, which means that simple operations like assignment and value return
 happen without the possibility of interruption, so you can’t see the field in an intermediate
 state in the midst of those simple operations
-- 资源共享冲突
+- **资源共享冲突**
 ```Java
 abstract class IntGenerator {
 	private volatile boolean cancel = false;
@@ -54,4 +54,13 @@ public class ShareSourceExample {
 	}
 }
 ```
+by making tasks depend on a nontask object, we eliminate the potential race condition.
+- 解决共享冲突
+    1. To solve the problem of thread collision, virtually all concurrency schemes _****serialize access to****_
+_****shared resources****_. This means that only one task at a time is allowed to access the shared
+resource. This is ordinarily accomplished by putting a clause around a piece of code that only
+allows one task at a time to pass through that piece of code. Because this clause produces
+_mutual exclusion_, a common name for such a mechanism is _mutex_.
+
+
 
