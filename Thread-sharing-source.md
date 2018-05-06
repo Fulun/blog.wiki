@@ -197,3 +197,10 @@ public class AttemptLocking {
  * tryLock(2, TimeUnit.SECONDS): false
  */// :~
 ```
+A ReentrantLock **allows you to try and fail to acquire the lock, so that if someone else**
+**already has the lock, you can decide to go off and do something else rather than waiting until**
+**it is free**, as you can see in the untimed( ) method. In timed( ), an attempt is made to
+acquire the lock which can fail after 2 seconds (note the use of the Java SE5 TimeUnit class
+to specify units). In main( ), a separate Thread is created as an anonymous class, and it
+acquires the lock so that the untimed( ) and timed( ) methods have something to contend
+with.
