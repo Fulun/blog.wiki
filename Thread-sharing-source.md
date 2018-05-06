@@ -89,7 +89,10 @@ decremented, until the count goes to zero, releasing the lock entirely for use b
 <br><br>
 There’s also a single lock per class (as part of the Class object for the class), so that
 synchronized static methods can lock each other out from simultaneous access of static
-data on a class-wide basis.
+data on a class-wide basis.//针对每个类也有一个锁（作为类的Class对象的一部分），所以synchronized static方法可以在类的范围内防止对static数据的访问。
+<br><br>
+颠覆了我的认识：对象锁只能锁对象，属于这个对象的多个synchronized方法，一旦其中一个被某个线程占用其他synchronized方法就不能访问了，但是这个类中的synchronized static 方法其他任务还是可以访问的，因为synchronized static 锁的是静态属性，跟你这个类不相干。
+
 
 
 
