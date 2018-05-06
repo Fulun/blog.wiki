@@ -137,4 +137,63 @@ a try-finally statement with unlock( ) in the finally clause—this is the only 
 guarantee that the lock is always released. Note that the return statement must occur inside
 the try clause to ensure that the unlock( ) doesn’t happen too early and expose the data to a
 second task.
-- 显示锁的使用场景
+- 显示锁的使用场景\
+with the synchronized
+keyword, you can’t try and fail to acquire a lock, or try to acquire a lock for a certain amount
+of time and then give up
+```Java
+public class AttemptLocking {
+	private ReentrantLock lock = new ReentrantLock();
+
+	public void untimed() {
+		boolean captured = lock.tryLock();
+		try {
+			System.out.println("tryLock(): " + captured);
+		} finally {
+			if (captured)
+				lock.unlock();
+		}
+	}
+
+	public void timed() {
+		boolean captured = false;
+		try {
+			captured = lock.tryLock(2, TimeUnit.SECONDS);
+		} catch (InterruptedException e) {
+			throw new RuntimeException(e);
+		}
+		try {
+			System.out.println("tryLock(2, TimeUnit.SECONDS): " + captured);
+		} finally {
+			if (captured)
+				lock.unlock();
+		}
+	}
+
+	public static void main(String[] args) {
+		final AttemptLocking al = new AttemptLocking();
+		al.untimed(); // True -- lock is available
+		al.timed(); // True -- lock is available
+		// Now create a separate task to grab the lock:
+		new Thread() {
+			{
+				setDaemon(true);
+			}  //这种匿名类写法比较有意思。
+
+			public void run() {
+				al.lock.lock();
+				System.out.println("acquired");
+			}
+		}.start();
+		Thread.yield(); // Give the 2nd task a chance  yield可能不够，sleep最好
+		al.untimed(); // False -- lock grabbed by task
+		al.timed(); // False -- lock grabbed by task
+	}
+} /*
+ * Output: tryLock(): true 
+ * tryLock(2, TimeUnit.SECONDS): true 
+ * acquired
+ * tryLock(): false 
+ * tryLock(2, TimeUnit.SECONDS): false
+ */// :~
+```
