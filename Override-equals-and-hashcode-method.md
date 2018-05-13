@@ -23,6 +23,7 @@ And _equals_ method in Java must follow its contract with _hashcode_ method in J
 2. **If two objects are not equal by _equals()_ method then there hashcode could be same or different**.
 ***
 ### Why you should always override hashCode when overriding equals
+#### What could happen if I only override equals?
 Suppose you only override equals but not hashCode. This means that hashCode is inherited from Object. \
 **Object.hashCode always tries to return different hash codes for different objects (regardless if they are equal or not)**\
 This means that you may end up with different hash codes for two objects that you consider to be **equal**.This in turn causes these two equal objects to end up in different buckets in hash based collections such as **_HashSet_**. This causes such collections to break:
@@ -71,10 +72,21 @@ false
 employee.hashCode():  2018699554  employee2.hashCode():1311053135
 *///~
 ```
+#### What could happen if I only override hashCode?
+This will not break the code as above, but **may degrade performance**.\
+Suppose you only override hashCode but not equals.\
+This means that you may return the same hash code for two non-equal objects.
+* Object.hashCode might do so too, but it does an as good job as possible to avoid it(Object.hashCode尽可能好的避免产生相同的Hash code)
+
+This in turn means that two non-equal objects end up in the same bucket in a hash based collection such as HashSet. This **degrades performance** since objects are not distributed as evenly as possible among the buckets.\
+**Put differently**: If you don’t override equals, any two objects will be considered non-equal. **Since Object.hashCode ensures that all objects are distributed as evenly as possible in a hash based collection Object**. hashCode is optimal, and overriding it with anything else will worsen the performance.
 
 
-
-
+***
+### Reference
+[Why you should always override hashCode when overriding equals](http://programming.guide/java/overriding-hashcode-and-equals.html)\
+[Why do I need to override the equals and hashCode methods in Java?](why-do-i-need-to-override-the-equals-and-hashcode-methods-in-java)\
+[Overriding equals() and hashCode() method in Java and Hibernate](https://javarevisited.blogspot.sg/2011/02/how-to-write-equals-method-in-java.html)
 
 
 
