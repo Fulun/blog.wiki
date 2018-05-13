@@ -88,7 +88,8 @@ This in turn means that two non-equal objects end up in the same bucket in a has
 ### Reference
 [Why you should always override hashCode when overriding equals](http://programming.guide/java/overriding-hashcode-and-equals.html)\
 [Overriding equals() and hashCode() method in Java and Hibernate](https://javarevisited.blogspot.sg/2011/02/how-to-write-equals-method-in-java.html)\
-[Why do I need to override the equals and hashCode methods in Java?](https://stackoverflow.com/questions/2265503/why-do-i-need-to-override-the-equals-and-hashcode-methods-in-java)
+[Why do I need to override the equals and hashCode methods in Java?](https://stackoverflow.com/questions/2265503/why-do-i-need-to-override-the-equals-and-hashcode-methods-in-java)\
+[Hashing it out](https://www.ibm.com/developerworks/java/library/j-jtp05273/index.html)\\并发编程的作者写的月刊，大牛啊~
 
 
 
