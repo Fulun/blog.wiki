@@ -13,9 +13,10 @@
 - HashMap accept **_null_** while Hashtable doesn't.
 - HashMap is not _**synchronized**_.
 
-1. **Q**: **Do you Know how HashMap works in Java or How does get() method of HashMap works in Java?**\
+- **Q**: **Do you Know how HashMap works in Java or How does get() method of HashMap works in Java?**\
 **A**: **HashMap works on the principle of hashing**. we have _put(key, value)_ and _get(key)_ method for storing and retrieving Objects from HashMap. When we pass Key and Value object to _put()_ method on Java HashMap, HashMap implementation calls **hashCode method on Key object**(调用key的hashcode方法) and **applies returned hashcode into its own hashing function to find a bucket location for storing Entry object**, important point to mention is that **HashMap in Java stores both key and value object as _Map.Entry_ in a bucket** which is essential to understand the retrieving logic.
-2. **Q**: **What will happen if two different objects have the same hashcode?**\
+- **Q**: **What will happen if two different objects have the same hashcode?**\
 **A**: Since hashcode is same, bucket location would be same and collision will occur in HashMap. Since HashMap uses LinkedList to store object, this entry (object of _**Map.Entry**_ comprise key and value )  will be stored in LinkedList.
-3. **Q**: **How will you retrieve Value object  if two Keys will have the same hashcode**?\
-**A**: we will call _**get()**_ method and then HashMap uses Key Object's hashcode to find out bucket location and retrieves Value object.
+- **Q**: **How will you retrieve Value object  if two Keys will have the same hashcode**?\
+**A**: we will call _**get()**_ method and then HashMap uses Key Object's hashcode to find out bucket location, we will traversal in LinkedList, we will **call keys.equals() method** to identify a correct node in LinkedList and return associated value object for that key in Java HashMap.
+-
