@@ -72,6 +72,10 @@ false
 employee.hashCode():  2018699554  employee2.hashCode():1311053135
 *///~
 ```
+Collections such as HashMap and HashSet use the hashcode value of an object to determine how the object should be stored in the collection, and the hashcode is used again to help locate the object in the collection.\
+Hashing retrieval is a two-step process.
+* Find the right bucket (using hashCode())
+* Search the bucket for the right element (using equals() )
 #### What could happen if I only override hashCode?
 This will not break the code as above, but **may degrade performance**.\
 Suppose you only override hashCode but not equals.\
@@ -80,13 +84,11 @@ This means that you may return the same hash code for two non-equal objects.
 
 This in turn means that two non-equal objects end up in the same bucket in a hash based collection such as HashSet. This **degrades performance** since objects are not distributed as evenly as possible among the buckets.\
 **Put differently**: If you don’t override equals, any two objects will be considered non-equal. **Since Object.hashCode ensures that all objects are distributed as evenly as possible in a hash based collection Object**. hashCode is optimal, and overriding it with anything else will worsen the performance.
-
-
 ***
 ### Reference
 [Why you should always override hashCode when overriding equals](http://programming.guide/java/overriding-hashcode-and-equals.html)\
-[Why do I need to override the equals and hashCode methods in Java?](why-do-i-need-to-override-the-equals-and-hashcode-methods-in-java)\
-[Overriding equals() and hashCode() method in Java and Hibernate](https://javarevisited.blogspot.sg/2011/02/how-to-write-equals-method-in-java.html)
+[Overriding equals() and hashCode() method in Java and Hibernate](https://javarevisited.blogspot.sg/2011/02/how-to-write-equals-method-in-java.html)\
+[Why do I need to override the equals and hashCode methods in Java?](https://stackoverflow.com/questions/2265503/why-do-i-need-to-override-the-equals-and-hashcode-methods-in-java)
 
 
 
