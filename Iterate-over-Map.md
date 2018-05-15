@@ -1,4 +1,4 @@
-### 常见的多种遍历方法
+### 常见的多种遍历方法 [Reference](https://stackoverflow.com/questions/46898/how-to-efficiently-iterate-over-each-entry-in-a-map?page=1&tab=votes#tab-top)
 ```Java
 public static void main(String[] args) {
 	Map<Integer, String> myMap = new HashMap<Integer, String>();
@@ -74,4 +74,18 @@ key:2 value:zq
 key:1 value:wfl
 key:3 value:gf
 *///~
+```
+***
+- 只遍历值
+```Java
+for(String str : myMap.values())
+{
+	System.out.println(str);
+}
+//or
+Iterator<String> ite = myMap.values().iterator();
+while (ite.hasNext()) {
+	String string = (String) ite.next();
+	System.out.println(string);
+}
 ```
