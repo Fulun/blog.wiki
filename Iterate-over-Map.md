@@ -1,4 +1,4 @@
-### 常见的多种遍历方法 [Reference](https://stackoverflow.com/questions/46898/how-to-efficiently-iterate-over-each-entry-in-a-map?page=1&tab=votes#tab-top)
+### 常见的多种遍历方法 [Reference](https://stackoverflow.com/questions/46898/how-to-efficiently-iterate-over-each-entry-in-a-map?page=1&tab=votes#tab-top) [Ref2](http://www.baeldung.com/java-iterate-map)
 ```Java
 public static void main(String[] args) {
 	Map<Integer, String> myMap = new HashMap<Integer, String>();
@@ -43,7 +43,7 @@ for (Integer key : myMap.keySet()) {
 	System.out.println("key:" + key + " value:" + myMap.get(key));
 }
 ```
-- Using the Java 8 **Stream API**
+- Using the Java 8 **Stream API** [扩展阅读](http://www.baeldung.com/java-8-streams)
 ```Java
 myMap.entrySet().stream().forEach(e -> System.out.println("key:" + e.getKey() + " value:" + e.getValue()));
 //or
