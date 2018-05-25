@@ -10,4 +10,50 @@ By way of counter-example, consider a class that opens a connection to the datab
 ***
 #### O is for Open/Closed Principle
 Let’s begin with a short summary of what the Open/Closed Principle is. It’s a principle for object oriented design first described by Bertrand Meyer that says that “_software entities (classes, modules, functions, etc.) should be open for extension, but closed for modification_”.\
-开闭原则是说
+开闭原则是说 **We should strive to write code that doesn’t have to be changed every time the requirements change**.
+```Java
+interface Shape {
+	double area();
+}
+
+class Rectangle implements Shape {
+	private double hight;
+	private double length;
+
+	public Rectangle(double hight, double length) {
+		this.hight = hight;
+		this.length = length;
+	}
+
+	@Override
+	public double area() {
+		return hight * length;
+	}
+}
+
+class Circle implements Shape {
+	private double radius;
+
+	public Circle(double r) {
+		radius = r;
+	}
+
+	@Override
+	public double area() {
+		return radius * radius * Math.PI;
+	}
+
+}
+
+public class AreaCalculator {
+	public static double areaCalc(Shape[] shapes) {
+		double area = 0;
+		for (Shape shape : shapes) {
+			area += shape.area();
+		}
+		return area;
+	}
+}
+```
+开闭原则对于修改是关闭的，但是可以扩展。举个例子：\
+A great example of this in real life is sitting in your pocket in the form of a smartphone. All such phones have app stores and these app stores let you extend the base functionality of the phone. Sure, it ships with the basics: camera operation, actual calls, text messages, etc. But via the app store, you can extend the phone's capabilities to allow you to manage your todo list, play inane video games, and even serve as a flashlight or wireless access point.
