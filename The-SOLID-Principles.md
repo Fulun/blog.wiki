@@ -57,3 +57,9 @@ public class AreaCalculator {
 ```
 开闭原则对于修改是关闭的，但是可以扩展。举个例子：\
 A great example of this in real life is sitting in your pocket in the form of a smartphone. All such phones have app stores and these app stores let you extend the base functionality of the phone. Sure, it ships with the basics: camera operation, actual calls, text messages, etc. But via the app store, you can extend the phone's capabilities to allow you to manage your todo list, play inane video games, and even serve as a flashlight or wireless access point.
+***
+#### L is for Liskov Substitution Principle
+Liskov Substitution Principle. As per LSP, functions that use references to the base classes must be able to use objects of derived class without knowing it.\
+用基类的地方，一定可以用子类替换。初看这不是废话吗？\
+
+
