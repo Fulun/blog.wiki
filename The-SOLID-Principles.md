@@ -59,7 +59,7 @@ public class AreaCalculator {
 A great example of this in real life is sitting in your pocket in the form of a smartphone. All such phones have app stores and these app stores let you extend the base functionality of the phone. Sure, it ships with the basics: camera operation, actual calls, text messages, etc. But via the app store, you can extend the phone's capabilities to allow you to manage your todo list, play inane video games, and even serve as a flashlight or wireless access point.
 ***
 #### L is for Liskov Substitution Principle
-Liskov Substitution Principle. As per LSP, _functions that use references to the base classes must be able to use objects of derived class without knowing it_.\
+Liskov Substitution Principle. As per LSP, _functions that use references to the base classes must be able to use objects of derived class without knowing it_.
 用基类的地方，一定可以用子类替换。初看这不是废话吗？\
 [Ref](https://www.zhihu.com/question/27191817) 里氏替换原则有至少以下两种含义：\
 1. 里氏替换原则是针对继承而言的，如果继承是为了实现代码重用，也就是为了共享方法，那么共享的父类方法就应该保持不变，不能被子类重新定义。子类只能通过新添加方法来扩展功能，父类和子类都可以实例化，而子类继承的方法和父类是一样的，父类调用方法的地方，子类也可以调用同一个继承得来的，逻辑和父类一致的方法，这时用子类对象将父类对象替换掉时，当然逻辑一致，相安无事。\
@@ -147,17 +147,14 @@ class Manager {
 已经被污染了的接口，尽量去修改，保证一个接口只服务于一个子模块或者业务逻辑。若变更的风险较大，则采用适配器模式进行转化处理。
 接口隔离原则和其他的设计原则一样，都是需要花费较多的时间和精力来进行设计和筹划，但是它带来了设计的灵活性，让你在业务人员在提出“无理”要求的时候可以轻松应付。贯彻使用接口隔离原则最好的方法就是一个接口一个方法，保证绝对符合接口隔离原则（有可能不符合单一职责原则），但你会采用吗？！不会，除非你是疯子！\
 接口的设计粒度是越小系统越灵活，这是不争的事实，但是这就带来的结构的复杂化，开发难度增加，维护性降低，这不是一个项目或产品所期望看到的，所有接口设计一定要注意适度，适度的“度”怎么来判断的呢？\
-答案是根据经验和常识决定接口的粒度大小，接口粒度太小，导致接口数据剧增，开发人员呛死在接口的海洋里；接口粒度太大，灵活性降低，无法提供定制服务，给整体项目带来无法预计的风险。\
-- 接口隔离和职责单一原则的区别
-ISP原则将大接口分解成小的、具体的接口，以至于客户端只需要知道他们感兴趣的方法。
-听起来像是将SRP（solid responsible principle）应用于接口就可以了。毕竟如果一个接口只负责一类事情，那么那就不不需要进一步划分了？\
-SRP是说一个模块只应该有一个单一的职责。\
-ISP告诉我们，你不应该被强迫处理实际不需要的东西。这有点类似于“你想要一个香蕉，实际呢，你得到了拿着香蕉的大星星和整个丛林”\
+答案是根据经验和常识决定接口的粒度大小，接口粒度太小，导致接口数据剧增，开发人员呛死在接口的海洋里；接口粒度太大，灵活性降低，无法提供定制服务，给整体项目带来无法预计的风险。
+- 接口隔离和职责单一原则的区别\
+ISP原则将大接口分解成小的、具体的接口，以至于客户端只需要知道他们感兴趣的方法。听起来像是将SRP（solid responsible principle）应用于接口就可以了。毕竟如果一个接口只负责一类事情，那么那就不不需要进一步划分了？\
+**SRP**是说一个模块只应该有一个单一的职责。\
+**ISP**告诉我们，你不应该被强迫处理实际不需要的东西。这有点类似于“你想要一个香蕉，实际呢，你得到了拿着香蕉的大星星和整个丛林”\
 我认为二者实际是对同一观点的不同看法。SRP聚焦于从设计者的角度出发看问题， 而ISP更侧重于从client的角度考虑。\
 **相同点**：SRP和ISP可以最终归结为相同的事情。从实现的角度出发，二者都需要将类或者接口分解。\
-**不同点**：\
-违反了SRP原则，对整个设计架构，产生更多的负面影响。“低内聚，高耦合“导致维护成本上升，代码不能复用。\
-SRP对“对象”的构成要素从“结构”和“行为”上都有影响。重构违法SRP的类需要更加深入的分析，需要从整体上研究构成对象的不同要素。\
+**不同点**：违反了SRP原则，对整个设计架构，产生更多的负面影响。“低内聚，高耦合“导致维护成本上升，代码不能复用。SRP对“对象”的构成要素从“结构”和“行为”上都有影响。重构违法SRP的类需要更加深入的分析，需要从整体上研究构成对象的不同要素。\
 而违法ISP原则，代码可读性会差一些。相比较违法SRP，代码的可复用性和可维护性没有那么渣。而且，重构遵循ISP原则，看起来只对对象的“结构”有影响。
 
 
