@@ -158,6 +158,11 @@ ISP原则将大接口分解成小的、具体的接口，以至于客户端只�
 而违法ISP原则，代码可读性会差一些。相比较违法SRP，代码的可复用性和可维护性没有那么渣。而且，重构遵循ISP原则，看起来只对对象的“结构”有影响。
 ***
 #### D is for Dependency Inversion
+The principle states:
+> A. High-level modules should not depend on low-level modules. Both should depend on abstractions.\
+B. Abstractions should not depend on details. Details should depend on abstractions.
 
+上层模块不应该依赖底层模块，两者都应该依赖抽象。\
+抽象不应该依赖细节, 细节应该依赖抽象。
 
 
